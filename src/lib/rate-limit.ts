@@ -211,6 +211,13 @@ export const RATE_LIMITS = {
   whatsappHealth: { limit: 30, windowMs: 60_000 },
   whatsappMedia: { limit: 240, windowMs: 60_000 },
   automationTrigger: { limit: 30, windowMs: 60_000 },
+  /** Public lead-form submit, per IP. Each submit can send a paid
+   *  WhatsApp template, so keep it tight: 5 per 10 minutes covers a
+   *  visitor fixing a typo, and bounds spam from one address. */
+  leadFormSubmit: { limit: 5, windowMs: 10 * 60_000 },
+  /** Public lead-form submit, per form. Caps total spend if a form
+   *  link is attacked from many IPs. */
+  leadFormSubmitPerForm: { limit: 60, windowMs: 60_000 },
 } as const;
 
 /** Test-only helper. Clears the in-memory state so unit tests don't
